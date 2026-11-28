@@ -20,3 +20,41 @@ if (menuToggle && navigation) {
     }
   });
 }
+
+const downloadManualButton = document.querySelector("#download-manual");
+
+if (downloadManualButton) {
+  downloadManualButton.addEventListener("click", () => {
+    const manualText = [
+      "MANUÁL PRE HOSTÍ",
+      "",
+      "Vitajte v našom podcastovom štúdiu.",
+      "",
+      "Pred nahrávaním:",
+      "- príchod 10–15 minút pred začiatkom",
+      "- vypnite zvonenia a upozornenia",
+      "- so sebou prineste poznámky a podklady",
+      "",
+      "Počas nahrávania:",
+      "- hovorte prirodzene a držte sa jednotnej vzdialenosti od mikrofónu",
+      "- pri poruche kontaktujte technika",
+      "",
+      "Po nahrávaní:",
+      "- potvrďte spôsob prevzatia surových dát",
+      "- pri výbere balíka s postprodukciou bude technik zasielať výsledok podľa dohody",
+    ].join("\n");
+
+    const manualBlob = new Blob([manualText], {
+      type: "text/plain;charset=utf-8",
+    });
+    const downloadUrl = URL.createObjectURL(manualBlob);
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = downloadUrl;
+    downloadLink.download = "manual-pre-hosti.txt";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
+  });
+}

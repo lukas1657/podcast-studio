@@ -204,6 +204,96 @@ a {
   text-align: center;
 }
 
+.equipment {
+  margin-top: clamp(64px, 6vw, 112px);
+  scroll-margin-top: 32px;
+}
+
+.equipment > h1 {
+  margin: 0 0 36px;
+  color: #333;
+  font-size: clamp(40px, 3.52vw, 64px);
+  line-height: 1.1;
+}
+
+.equipment h2 {
+  margin: 0 0 22px;
+  color: #333;
+  font-size: clamp(32px, 2.42vw, 44px);
+  line-height: 1.1;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5%;
+  margin-bottom: 32px;
+}
+
+.gallery-placeholder {
+  width: 100%;
+  aspect-ratio: 1.586;
+  border: 2px solid #888;
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, transparent 49.6%, #bbb 49.6%, #bbb 50.4%, transparent 50.4%),
+    linear-gradient(45deg, #ececec 49.6%, #bbb 49.6%, #bbb 50.4%, #ececec 50.4%);
+}
+
+.equipment-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.5%;
+}
+
+.technical-equipment ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technical-equipment li,
+.download-file {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border: 2px solid #888;
+  border-radius: 12px;
+  color: #000;
+  font-size: clamp(22px, 1.78vw, 32px);
+  line-height: 1.15;
+}
+
+.download-file {
+  min-height: 64px;
+  margin-bottom: 22px;
+  font-size: clamp(20px, 1.78vw, 30px);
+}
+
+.download-button {
+  display: block;
+  width: 160px;
+  min-height: 68px;
+  margin: 0 auto;
+  border: 2px solid #888;
+  border-radius: 12px;
+  background: #d8fbfb;
+  color: #000;
+  font: inherit;
+  font-size: clamp(18px, 1.4vw, 24px);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.download-button:hover,
+.download-button:focus-visible {
+  border-color: #555;
+  background: #c6f4f4;
+}
+
 @media (max-width: 900px) {
   .site-header {
     height: auto;
@@ -266,6 +356,24 @@ a {
   .service-card {
     grid-template-rows: 76px 1fr 84px;
     font-size: clamp(17px, 2.2vw, 22px);
+  }
+
+  .equipment {
+    margin-top: 48px;
+  }
+
+  .equipment > h1 {
+    font-size: clamp(40px, 7vw, 58px);
+  }
+
+  .equipment h2 {
+    font-size: clamp(28px, 4vw, 36px);
+  }
+
+  .technical-equipment li,
+  .download-file {
+    min-height: 68px;
+    font-size: clamp(18px, 2.4vw, 24px);
   }
 }
 
@@ -376,6 +484,40 @@ a {
 
   .service-card-body {
     padding: 12px 10px;
+  }
+
+  .equipment {
+    margin-top: 32px;
+  }
+
+  .equipment > h1 {
+    margin-bottom: 24px;
+    font-size: clamp(36px, 10vw, 46px);
+  }
+
+  .equipment h2 {
+    margin-bottom: 16px;
+    font-size: 28px;
+  }
+
+  .gallery,
+  .equipment-details {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .equipment-details {
+    gap: 24px;
+  }
+
+  .technical-equipment li,
+  .download-file {
+    min-height: 64px;
+    font-size: 20px;
   }
 }
 
