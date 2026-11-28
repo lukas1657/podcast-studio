@@ -33,7 +33,7 @@
           <a href="./index.html#sluzby">Služby</a>
           <a href="./index.html#vybavenie">Vybavenie</a>
           <span>Profil</span>
-          <span>Kontakt</span>
+          <a href="./index.html#kontakt">Kontakt</a>
         </nav>
       </div>
     </header>
@@ -117,6 +117,53 @@
           </div>
         </div>
       </section>
+
+      <section class="contact" id="kontakt" aria-labelledby="contact-title">
+        <h1 id="contact-title">Kontaktujte nás</h1>
+        <p class="contact-intro">Máte špecifické požiadavky, firemnú akciu alebo otázky k technike?</p>
+
+        <div class="contact-layout">
+          <form class="contact-form" id="contact-form">
+            <h2>Rýchly dopyt / správa</h2>
+            <label for="contact-name">Meno:</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+            <label for="contact-email">E-mail:</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+            <label for="contact-message">Správa:</label>
+            <textarea id="contact-message" name="message" required></textarea>
+
+            <button type="submit">Odoslať správu</button>
+            <p class="form-confirmation" id="form-confirmation" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="contact-details">
+            <h2>Kontaktné údaje a sídlo</h2>
+            <address>
+              Adresa: Priemyselná 4, Žilina<br>
+              Tel: <a href="tel:+421900123456">+421 900 123 456</a><br>
+              E-mail: <a href="mailto:info@podcast.sk">info@podcast.sk</a>
+            </address>
+
+            <div class="map-preview" aria-label="Mapa sídla na Priemyselnej 4 v Žiline">
+              <span class="map-pin" aria-hidden="true"></span>
+            </div>
+            <a
+              class="map-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Priemyseln%C3%A1+4,+%C5%BDilina"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Otvoriť v Google Mapách
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Podcastové štúdio</p>
+    </footer>
   </body>
 </html>

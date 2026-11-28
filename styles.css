@@ -294,6 +294,168 @@ a {
   background: #c6f4f4;
 }
 
+.contact {
+  margin-top: clamp(64px, 6vw, 112px);
+  padding-bottom: 48px;
+  scroll-margin-top: 32px;
+}
+
+.contact > h1 {
+  margin: 0 0 24px;
+  color: #333;
+  font-size: clamp(40px, 3.52vw, 64px);
+  line-height: 1.1;
+}
+
+.contact-intro {
+  margin: 0 0 40px;
+  color: #333;
+  font-size: clamp(28px, 2.42vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 42% 54%;
+  gap: 4%;
+  align-items: start;
+}
+
+.contact-form,
+.contact-details {
+  min-width: 0;
+}
+
+.contact-form h2,
+.contact-details h2 {
+  margin: 0 0 16px;
+  color: #333;
+  font-size: clamp(28px, 2.2vw, 40px);
+  line-height: 1.1;
+}
+
+.contact-form {
+  min-height: 420px;
+  padding: 10px;
+  border: 2px solid #888;
+  border-radius: 4px;
+  font-size: clamp(20px, 1.78vw, 32px);
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 2px solid #888;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  font-size: 0.7em;
+}
+
+.contact-form input {
+  height: 44px;
+  margin-bottom: 6px;
+  padding: 6px 8px;
+}
+
+.contact-form textarea {
+  height: 132px;
+  resize: vertical;
+  padding: 8px;
+}
+
+.contact-form button,
+.map-link {
+  display: inline-grid;
+  min-height: 48px;
+  place-items: center;
+  margin-top: 20px;
+  padding: 8px 14px;
+  border: 2px solid #888;
+  border-radius: 10px;
+  background: #d8fbfb;
+  color: #000;
+  font: inherit;
+  font-size: clamp(18px, 1.4vw, 24px);
+  cursor: pointer;
+}
+
+.contact-form button:hover,
+.contact-form button:focus-visible,
+.map-link:hover,
+.map-link:focus-visible {
+  border-color: #555;
+  background: #c6f4f4;
+}
+
+.form-confirmation {
+  min-height: 24px;
+  margin: 12px 0 0;
+  color: #1f6a34;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.contact-details address {
+  margin-bottom: 16px;
+  font-size: clamp(20px, 1.78vw, 32px);
+  line-height: 1.15;
+  font-style: normal;
+}
+
+.contact-details address a {
+  text-decoration: underline;
+}
+
+.map-preview {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border: 2px solid #888;
+  background-color: #dcebd7;
+  background-image:
+    linear-gradient(32deg, transparent 48%, rgba(91, 130, 164, 0.9) 49%, rgba(91, 130, 164, 0.9) 51%, transparent 52%),
+    linear-gradient(118deg, transparent 47%, rgba(120, 136, 145, 0.75) 48%, rgba(120, 136, 145, 0.75) 50%, transparent 51%),
+    linear-gradient(rgba(255, 255, 255, 0.8) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.8) 2px, transparent 2px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+.map-pin {
+  position: absolute;
+  top: 54%;
+  left: 58%;
+  width: 24px;
+  height: 24px;
+  border: 4px solid #cf3d32;
+  border-radius: 50% 50% 50% 0;
+  background: #fff;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.map-link {
+  margin-top: 14px;
+}
+
+.site-footer {
+  border-top: 2px solid #888;
+  background: #f2f2f2;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  padding: 24px 16px;
+  font-size: 18px;
+}
+
 @media (max-width: 900px) {
   .site-header {
     height: auto;
@@ -374,6 +536,22 @@ a {
   .download-file {
     min-height: 68px;
     font-size: clamp(18px, 2.4vw, 24px);
+  }
+
+  .contact {
+    margin-top: 48px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 44% 52%;
+  }
+
+  .contact-intro {
+    margin-bottom: 32px;
+  }
+
+  .map-preview {
+    height: 300px;
   }
 }
 
@@ -518,6 +696,43 @@ a {
   .download-file {
     min-height: 64px;
     font-size: 20px;
+  }
+
+  .contact {
+    margin-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .contact > h1 {
+    margin-bottom: 16px;
+    font-size: clamp(36px, 10vw, 46px);
+  }
+
+  .contact-intro {
+    margin-bottom: 24px;
+    font-size: 24px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-form h2,
+  .contact-details h2 {
+    font-size: 26px;
+  }
+
+  .contact-form {
+    min-height: 390px;
+  }
+
+  .contact-details address {
+    font-size: 20px;
+  }
+
+  .map-preview {
+    height: 280px;
   }
 }
 

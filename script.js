@@ -58,3 +58,21 @@ if (downloadManualButton) {
     window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
   });
 }
+
+const contactForm = document.querySelector("#contact-form");
+const formConfirmation = document.querySelector("#form-confirmation");
+
+if (contactForm && formConfirmation) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!contactForm.checkValidity()) {
+      contactForm.reportValidity();
+      return;
+    }
+
+    formConfirmation.textContent =
+      "Ďakujeme. Vaša správa bola prijatá a ozveme sa vám.";
+    contactForm.reset();
+  });
+}
