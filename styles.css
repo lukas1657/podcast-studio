@@ -145,6 +145,65 @@ a {
   outline-offset: 3px;
 }
 
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4.3%;
+  margin-top: clamp(56px, 5.9vw, 108px);
+  scroll-margin-top: 32px;
+}
+
+.service-card {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 84px 1fr 100px;
+  overflow: hidden;
+  border: 2px solid #888;
+  border-radius: 12px;
+  background: #fff;
+  color: #000;
+  font-size: clamp(22px, 1.78vw, 32px);
+  line-height: 1.08;
+}
+
+.service-card h2 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 10px 8px;
+  border-bottom: 2px solid #888;
+  background: #d8fbfb;
+  font-size: 1em;
+  line-height: 1.12;
+}
+
+.service-card-body {
+  padding: 8px;
+}
+
+.service-card-body p {
+  margin: 0 0 28px;
+}
+
+.service-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.service-card-body strong {
+  font-weight: 700;
+}
+
+.service-price {
+  display: grid;
+  place-items: center;
+  border-top: 2px solid #888;
+  border-radius: 0 0 10px 10px;
+  background: #d8fbfb;
+  font-size: 0.78em;
+  font-weight: 700;
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .site-header {
     height: auto;
@@ -196,6 +255,17 @@ a {
   .package-navigation a {
     min-height: 84px;
     font-size: clamp(20px, 3vw, 26px);
+  }
+
+  .services {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .service-card {
+    grid-template-rows: 76px 1fr 84px;
+    font-size: clamp(17px, 2.2vw, 22px);
   }
 }
 
@@ -286,6 +356,26 @@ a {
   .package-navigation a {
     min-height: 72px;
     font-size: 24px;
+  }
+
+  .services {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .service-card {
+    grid-template-rows: auto 1fr 76px;
+    min-height: 430px;
+    font-size: 22px;
+  }
+
+  .service-card h2 {
+    min-height: 76px;
+  }
+
+  .service-card-body {
+    padding: 12px 10px;
   }
 }
 
