@@ -56,14 +56,8 @@
         </div>
       </section>
 
-      <nav class="package-navigation" id="baliky" aria-label="Ponuka balíkov">
-        <a href="./index.html#baliky">Balík: Len nahrávanie</a>
-        <a href="./index.html#baliky">Balík: Kompletná služba</a>
-        <a href="./index.html#baliky">Balík: B2B</a>
-      </nav>
-
       <section class="services" id="sluzby" aria-label="Detail ponuky služieb">
-        <article class="service-card">
+        <article class="service-card" role="button" tabindex="0" data-package="len-nahravanie" data-package-name="Balík: Len nahrávanie" data-package-price="35€/h">
           <h2>Balík: Len nahrávanie</h2>
           <div class="service-card-body">
             <p><strong>Ideálne pre:</strong> Novinárov a tvorcov obsahu, ktorí si materiál radi spracujú sami.</p>
@@ -72,7 +66,7 @@
           <div class="service-price">35€/h</div>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" role="button" tabindex="0" data-package="kompletna-sluzba" data-package-name="Balík: Kompletná služba" data-package-price="180€/epizóda">
           <h2>Balík: Kompletná služba</h2>
           <div class="service-card-body">
             <p><strong>Ideálne pre:</strong> Firmy, HR oddelenia a marketérov, ktorí chcú výsledok na kľúč bez starostí s technikou.</p>
@@ -81,7 +75,7 @@
           <div class="service-price">180€/epizóda</div>
         </article>
 
-        <article class="service-card">
+        <article class="service-card" role="button" tabindex="0" data-package="b2b" data-package-name="Balík: B2B" data-package-price="600€/mesiac">
           <h2>Balík: B2B</h2>
           <div class="service-card-body">
             <p><strong>Ideálne pre:</strong> Firmy a e-commerce značky s pravidelnou výrobou videocastov.</p>
@@ -161,6 +155,66 @@
         </div>
       </section>
     </main>
+
+    <section class="reservation-screen" id="rezervacia" aria-labelledby="reservation-title" hidden>
+      <div class="reservation-inner">
+        <button class="back-button" id="back-to-offer" type="button">← Späť na ponuku</button>
+        <h1 id="reservation-title">Rezervácia</h1>
+        <p class="selected-package" id="selected-package"></p>
+
+        <form id="reservation-form" novalidate>
+          <h2>Interaktívny online kalendár</h2>
+          <div class="calendar" id="reservation-calendar" role="group" aria-label="Výber dátumu">
+            <div class="calendar-weekday">Po</div>
+            <div class="calendar-weekday">Ut</div>
+            <div class="calendar-weekday">St</div>
+            <div class="calendar-weekday">Št</div>
+            <div class="calendar-weekday">Pi</div>
+            <div class="calendar-weekday">So</div>
+            <div class="calendar-weekday">Ne</div>
+          </div>
+
+          <h2>Fakturačné údaje</h2>
+          <div class="reservation-fields">
+            <label>
+              Meno / firma
+              <input id="reservation-name" name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              E-mail
+              <input id="reservation-email" name="email" type="email" autocomplete="email" required>
+            </label>
+            <label>
+              Tel. číslo
+              <input id="reservation-phone" name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>
+              IČO
+              <input id="reservation-company-id" name="companyId" type="text">
+            </label>
+          </div>
+
+          <h2>Poznámky</h2>
+          <textarea id="reservation-notes" name="notes"></textarea>
+
+          <h2>Klientske cloudové úložisko pre podklady</h2>
+          <input id="reservation-cloud" name="cloud" type="url" placeholder="https://">
+
+          <h2>Platba kartou</h2>
+          <p class="reservation-alert" id="reservation-alert" role="alert"></p>
+          <button class="payment-button" type="submit">Zaplatiť kartou</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="thanks-screen" id="dakujeme" aria-labelledby="thanks-title" hidden>
+      <div class="thanks-box">
+        <h1 id="thanks-title">Ďakujeme za rezerváciu! Vaša rezervácia bola úspešne potvrdená!</h1>
+        <p>Faktúra Vám bola odoslaná do emailu.</p>
+        <p class="reservation-summary" id="reservation-summary"></p>
+        <button class="return-button" id="return-home" type="button">Návrat na domovskú obrazovku</button>
+      </div>
+    </section>
 
     <footer class="site-footer">
       <p>© 2026 Podcastové štúdio</p>
