@@ -216,7 +216,7 @@ a:focus-visible {
 .hero-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 872 / 550;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -233,13 +233,11 @@ a:focus-visible {
 }
 
 .hero-image img {
-  position: absolute;
-  top: -42.9%;
-  left: -97.5%;
-  width: 208.7%;
-  height: 202.5%;
-  max-width: none;
-  object-fit: fill;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   filter: saturate(0.82) contrast(1.04);
 }
 
@@ -378,41 +376,16 @@ a:focus-visible {
   margin-bottom: 48px;
 }
 
-.gallery-placeholder {
-  position: relative;
+.gallery img {
+  display: block;
   width: 100%;
-  aspect-ratio: 1.586;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background:
-    radial-gradient(circle at 30% 35%, rgba(245, 158, 11, 0.14), transparent 8%),
-    radial-gradient(circle at 72% 62%, rgba(245, 158, 11, 0.08), transparent 12%),
-    linear-gradient(135deg, #272c34, #181b20);
+  object-fit: cover;
+  object-position: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-}
-
-.gallery-placeholder::before,
-.gallery-placeholder::after {
-  position: absolute;
-  content: "";
-  background: rgba(188, 194, 204, 0.18);
-}
-
-.gallery-placeholder::before {
-  top: 50%;
-  left: 14%;
-  width: 72%;
-  height: 1px;
-  transform: rotate(-28deg);
-}
-
-.gallery-placeholder::after {
-  top: 18%;
-  left: 50%;
-  width: 1px;
-  height: 64%;
-  transform: rotate(28deg);
 }
 
 .equipment-details {
