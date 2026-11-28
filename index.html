@@ -32,7 +32,7 @@
         <nav class="primary-navigation" id="primary-navigation" aria-label="Hlavná navigácia">
           <a href="./index.html#sluzby">Služby</a>
           <a href="./index.html#vybavenie">Vybavenie</a>
-          <span>Profil</span>
+          <a href="./index.html#profil" id="profile-menu-link">Profil</a>
           <a href="./index.html#kontakt">Kontakt</a>
         </nav>
       </div>
@@ -216,8 +216,70 @@
       </div>
     </section>
 
+    <section class="profile-screen" id="profil" aria-labelledby="profile-title" hidden>
+      <div class="profile-inner">
+        <button class="back-button" id="back-to-home" type="button">← Späť na úvod</button>
+        <h1 id="profile-title">Môj profil a správa účtu</h1>
+
+        <div class="profile-layout">
+          <form class="profile-form" id="personal-profile-form">
+            <h2>Osobné údaje:</h2>
+            <fieldset>
+              <legend class="visually-hidden">Osobné údaje</legend>
+              <label for="profile-person-name">Meno:</label>
+              <input id="profile-person-name" name="personalName" type="text">
+
+              <label for="profile-person-email">E-mail:</label>
+              <input id="profile-person-email" name="personalEmail" type="email">
+
+              <label for="profile-person-address">Adresa:</label>
+              <input id="profile-person-address" name="personalAddress" type="text">
+
+              <label for="profile-person-postcode">Poštové smerovacie číslo:</label>
+              <input id="profile-person-postcode" name="personalPostcode" type="text">
+
+              <label for="profile-person-phone">Telefónne číslo:</label>
+              <input id="profile-person-phone" name="personalPhone" type="tel">
+            </fieldset>
+            <button type="submit">Aktualizovať údaje</button>
+            <p class="profile-confirmation" id="personal-profile-confirmation" role="status" aria-live="polite"></p>
+          </form>
+
+          <form class="profile-form" id="company-profile-form">
+            <h2>Firemné údaje:</h2>
+            <fieldset>
+              <legend class="visually-hidden">Firemné údaje</legend>
+              <label for="profile-company-name">Názov spoločnosti:</label>
+              <input id="profile-company-name" name="companyName" type="text">
+
+              <label for="profile-company-address">Adresa:</label>
+              <input id="profile-company-address" name="companyAddress" type="text">
+
+              <label for="profile-company-ico">IČO:</label>
+              <input id="profile-company-ico" name="companyIco" type="text">
+
+              <label for="profile-company-dic">DIČ:</label>
+              <input id="profile-company-dic" name="companyDic" type="text">
+
+              <label for="profile-company-email">E-mail:</label>
+              <input id="profile-company-email" name="companyEmail" type="email">
+
+              <label for="profile-company-phone">Telefónne číslo:</label>
+              <input id="profile-company-phone" name="companyPhone" type="tel">
+            </fieldset>
+            <button type="submit">Aktualizovať údaje</button>
+            <p class="profile-confirmation" id="company-profile-confirmation" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <button class="logout-button" id="logout-button" type="button">Odhlásiť sa</button>
+        <p class="logout-confirmation" id="logout-confirmation" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <p>© 2026 Podcastové štúdio</p>
     </footer>
+    <p class="logout-notice" id="logout-notice" role="status" aria-live="polite"></p>
   </body>
 </html>

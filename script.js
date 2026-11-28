@@ -81,6 +81,7 @@ const pageContent = document.querySelector(".page-content");
 const siteFooter = document.querySelector(".site-footer");
 const reservationScreen = document.querySelector("#rezervacia");
 const thanksScreen = document.querySelector("#dakujeme");
+const profileScreen = document.querySelector("#profil");
 const reservationForm = document.querySelector("#reservation-form");
 const reservationCalendar = document.querySelector("#reservation-calendar");
 const reservationAlert = document.querySelector("#reservation-alert");
@@ -141,6 +142,7 @@ function showHome(targetId) {
   resetReservation();
   if (reservationScreen) reservationScreen.hidden = true;
   if (thanksScreen) thanksScreen.hidden = true;
+  if (profileScreen) profileScreen.hidden = true;
   if (pageContent) pageContent.classList.remove("main-hidden");
   if (siteFooter) siteFooter.classList.remove("footer-hidden");
 
@@ -166,9 +168,67 @@ function showReservation(packageName, packagePrice) {
   if (pageContent) pageContent.classList.add("main-hidden");
   if (siteFooter) siteFooter.classList.add("footer-hidden");
   if (thanksScreen) thanksScreen.hidden = true;
+  if (profileScreen) profileScreen.hidden = true;
   if (reservationScreen) reservationScreen.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+const profileDefaults = {
+  personal: {
+    personalName: "Marek Novák",
+    personalEmail: "marek.novak@example.sk",
+    personalAddress: "Námestie mieru 12, 010 01 Žilina",
+    personalPostcode: "010 01",
+    personalPhone: "+421 905 321 654",
+  },
+  company: {
+    companyName: "Podcast Studio s.r.o.",
+    companyAddress: "Priemyselná 4, 010 01 Žilina",
+    companyIco: "51234567",
+    companyDic: "2023456789",
+    companyEmail: "info@podcast.sk",
+    companyPhone: "+421 900 123 456",
+  },
+};
+
+function loadProfileValues() {
+  let savedProfile = null;
+  try {
+    savedProfile = JSON.parse(localStorage.getItem("podcastStudioProfile"));
+  } catch (error) {
+    savedProfile = null;
+  }
+
+  const personalValues = {
+    ...profileDefaults.personal,
+    ...(savedProfile?.personal || {}),
+  };
+  const companyValues = {
+    ...profileDefaults.company,
+    ...(savedProfile?.company || {}),
+  };
+
+  Object.entries(personalValues).forEach(([name, value]) => {
+    const input = document.querySelector(`[name="${name}"]`);
+    if (input) input.value = value;
+  });
+  Object.entries(companyValues).forEach(([name, value]) => {
+    const input = document.querySelector(`[name="${name}"]`);
+    if (input) input.value = value;
+  });
+}
+
+function showProfile() {
+  if (reservationScreen) reservationScreen.hidden = true;
+  if (thanksScreen) thanksScreen.hidden = true;
+  if (pageContent) pageContent.classList.add("main-hidden");
+  if (siteFooter) siteFooter.classList.add("footer-hidden");
+  if (profileScreen) profileScreen.hidden = false;
+  loadProfileValues();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+loadProfileValues();
 
 document.querySelectorAll("[data-package]").forEach((packageElement) => {
   packageElement.addEventListener("click", (event) => {
@@ -213,9 +273,76 @@ document.querySelectorAll(".primary-navigation a").forEach((menuLink) => {
   menuLink.addEventListener("click", (event) => {
     const hash = menuLink.hash;
     event.preventDefault();
-    showHome(hash || "#domov");
+    if (menuLink.id === "profile-menu-link") {
+      showProfile();
+    } else {
+      showHome(hash || "#domov");
+    }
   });
 });
+
+const backToHomeButton = document.querySelector("#back-to-home");
+const logoutButton = document.querySelector("#logout-button");
+const logoutNotice = document.querySelector("#logout-notice");
+
+if (backToHomeButton) {
+  backToHomeButton.addEventListener("click", () => {
+    showHome();
+  });
+}
+
+function saveProfileSection(form, sectionName, confirmationElement) {
+  if (!form || !confirmationElement) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    let savedProfile = {};
+    try {
+      savedProfile = JSON.parse(localStorage.getItem("podcastStudioProfile")) || {};
+    } catch (error) {
+      savedProfile = {};
+    }
+
+    const formData = new FormData(form);
+    savedProfile[sectionName] = Object.fromEntries(formData.entries());
+
+    try {
+      localStorage.setItem(
+        "podcastStudioProfile",
+        JSON.stringify(savedProfile),
+      );
+      confirmationElement.textContent =
+        "Údaje boli úspešne uložené.";
+    } catch (error) {
+      confirmationElement.textContent =
+        "Údaje sa nepodarilo uložiť.";
+      confirmationElement.style.color = "#a12626";
+    }
+  });
+}
+
+saveProfileSection(
+  document.querySelector("#personal-profile-form"),
+  "personal",
+  document.querySelector("#personal-profile-confirmation"),
+);
+saveProfileSection(
+  document.querySelector("#company-profile-form"),
+  "company",
+  document.querySelector("#company-profile-confirmation"),
+);
+
+if (logoutButton) {
+  logoutButton.addEventListener("click", () => {
+    showHome();
+    if (logoutNotice) {
+      logoutNotice.textContent = "Boli ste úspešne odhlásený.";
+      window.setTimeout(() => {
+        logoutNotice.textContent = "";
+      }, 4000);
+    }
+  });
+}
 
 if (reservationForm) {
   reservationForm.addEventListener("submit", (event) => {
